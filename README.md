@@ -2,7 +2,7 @@
 
 RetinaFuse integrates a learned spatiotemporal event representation and recording-level event statistics for ischaemic stroke phenotyping from contrast-agent-free retinal fundus videos.
 
-The framework connects **retinal grayscale-variation event encoding (ReGVE)** with adaptive fusion of spatial-sequential and recording-level information. ReGVE preserves signed intensity-change events, their coordinates and frame-index times, and supplies both inputs to RetinaFuse. The source retinal-video dataset is available at https://pan.baidu.com/s/1HmsIvy2dyYwLGj8Pm0TZTQ (access code 32n4).  
+The framework connects **retinal grayscale-variation event encoding (ReGVE)** with adaptive fusion of spatial-sequential and recording-level information. ReGVE preserves signed intensity-change events, their coordinates and frame-index times, and supplies both inputs to RetinaFuse. The source retinal-video dataset is available at https://pan.baidu.com/s/1HmsIvy2dyYwLGj8Pm0TZTQ?pwd=32n4  
 
 <img src="docs/assets/health_002.png" width="360" alt="Native healthy reference fundus frame"/> <img src="docs/assets/stroke_002.png" width="360" alt="Native MCAO reference fundus frame"/>
 
