@@ -24,9 +24,10 @@ def convert(gray,times,mask,fps,theta,dedup=False):
             y,x=np.nonzero(active);ts.append(np.full(len(x),times[b],np.float32));xs.append(x);ys.append(y);ps.append(np.full(len(x),polarity,np.float32))
     t=np.concatenate(ts)if ts else np.zeros(0,np.float32);x=np.concatenate(xs)if xs else np.zeros(0,int);y=np.concatenate(ys)if ys else np.zeros(0,int);p=np.concatenate(ps)if ps else np.zeros(0,np.float32)
     if len(t):
+        # Equal-time events preserve append order: positive polarity, then negative polarity.
         order=np.argsort(t,kind='stable');t,x,y,p=[v[order]for v in [t,x,y,p]]
     frames=company.build_event_frames(t,x,y,p,orig_h=mask.shape[0],orig_w=mask.shape[1]);stats=company.extract_stat_features(t,x,y,p)
-    return frames,stats,dict(selected_frames=len(indices),events=len(t),empty=len(t)==0,source_fps=fps,theta=theta,deduplicated=dedup,source_resolution=list(mask.shape),event_order='stable timestamp, positive then negative within sampled frame',cap=None)
+    return frames,stats,dict(selected_frames=len(indices),events=len(t),empty=len(t)==0,source_fps=fps,theta=theta,deduplicated=dedup,source_resolution=list(mask.shape),event_order='stable sort by assigned frame timestamp; within each sampled frame, polarity +1 precedes -1',cap=None)
 def main():
     out=ROOT/'data/decoder';out.mkdir(exist_ok=True)
     vendor=ROOT/'vendor/seg.py';source=Path(CFG.get('mask_source',vendor))
