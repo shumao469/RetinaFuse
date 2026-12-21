@@ -308,3 +308,8 @@ The corrected protocol identifies 120 unique source recordings (31 healthy, 89 M
 ## Attribution and rights
 
 Xu lab, Fudan University
+
+
+## RetinaFuse-B matched experiments
+
+The additive [RetinaFuse-B release](retinafuse_b/README.md) contains the B training protocol, matched frame/equal/global fusion controls, checkpoint replay, paired metrics and fixed-network gate perturbation analyses. The Science Advances benchmark and its results remain available in the existing sections. The two series have separate protocols and checkpoint lineage.

@@ -1,0 +1,183 @@
+{
+  "name": "Post hoc matched constant-input and equal gate controls for original RetinaFuse",
+  "design": "fivefold",
+  "threshold": "inner-OOF balanced accuracy; ties F1/accuracy/proximity to 0.5",
+  "epochs": "median of 5 inner selected durations; final uses last 3 checkpoints mean logits",
+  "outer_holdout": "feature tensors, labels, and probabilities only loaded after inner selections and final training",
+  "seeds": [
+    42,
+    1042,
+    2042
+  ],
+  "cpu_threads": 2,
+  "batch_size": 8,
+  "max_epochs": 120,
+  "patience": 15,
+  "warmup_epochs": 10,
+  "learning_rate": 0.0002,
+  "weight_decay": 0.001,
+  "focal_gamma": 1.5,
+  "focal_alpha": [
+    0.55,
+    0.45
+  ],
+  "checkpoint_ensemble": 3,
+  "bootstrap": 5000,
+  "bootstrap_seed": 20261211,
+  "pre_registered_task_families": [
+    {
+      "model": "Global-softmax",
+      "stats": "v2"
+    },
+    {
+      "model": "Equal-softmax",
+      "stats": "v2"
+    }
+  ],
+  "safety": "v2 always separately trained; paired models use same newly generated volume; preserve all failures; no date-held-out data, external validation, causal claims, or iterative test-based model selection",
+  "seed_aggregation": "For each source and condition, average the three seed-level held-out probabilities and average their inner-selected thresholds; compare averaged probability to averaged threshold.",
+  "uncertainty_scope": "5000 paired source-family stratified bootstrap resamples conditional on fitted models; one representative per family, no correction for retraining variability.",
+  "inner_protocol": "For each inner fold, split inner training source families 80:20 stratified once using seed 20261211 + outer_fold*100 + inner_fold; choose epoch with selector validation; independently reinitialize, refit all inner training for the chosen epoch count and use final up-to-3 logits to predict untouched inner validation. Select threshold from 5 inner OOF predictions. Refit all outer training for median of five chosen epochs using identical scheduler horizon and final up-to-3 logits.",
+  "selector_fraction": 0.2,
+  "selector_split_seed": "20261211 + outer_fold*100 + inner_fold; invariant to model and training seed",
+  "schedule_horizon": 120,
+  "learning_rate_schedule": "all selectors, inner refits and outer refits share warmup=10 and cosine horizon=120; refits truncate at chosen epoch",
+  "checkpoint_ensemble_policy": "selectors choose epoch only; both inner refits and outer refit average logits from last min(3,epochs trained) checkpoints",
+  "total_fits_per_outer_task": 6,
+  "provenance_caveat": "Exploratory internal analysis of previously examined recordings, same source splits. Selector durations originate from the original fusion architecture and are shared for all refits. No claims of independent validation.",
+  "no_outer_test_driven_changes": true,
+  "checkpoint_rule": "Reuse only the recorded nested selector validation Brier traces of the original gate. Choose the earliest minimum Brier on each existing balanced-accuracy stopping trajectory, no descriptor-sensitivity tie-break. No previous model weights used.",
+  "residual_cap": 0.5,
+  "gain_lr": 0.01,
+  "primary": "Secondary comparisons. Matched-RetinaFuse from primary minus independently trained constant-input and equal-weight fusion. Freeze settings before either additional control is run. Report both. No arm selection.",
+  "matching": "Within fold and seed: same GPU, train/test partition, initialization, RNG call order, input, sampling, FocalLoss, durations and pooled inner OOF threshold rule. Independent re-training in every arm.",
+  "architecture": "Original architecture with unchanged modules, optimizer and dropout RNG. Global-softmax feeds a vector of 512 ones to the gate for every input, learns shared weights with training dropout, constant across inputs in eval mode for each fitted state. Equal-softmax fixes weights to 0.5. Both arms retain trainable frame and descriptor pathways.",
+  "checkpoint_storage": "Persist optimizer state every 5 epochs. A completed fit has a SHA-256 verified bundle. Interrupted work can repeat up to five epochs.",
+  "historical_input_hashes_sha256": "fef8f43807d11c9772039346ad9221058a813e4547f2ef6289cca510661c14ee",
+  "selector_epochs": {
+    "1_42": [
+      15,
+      25,
+      20,
+      15,
+      15
+    ],
+    "1_1042": [
+      20,
+      34,
+      29,
+      23,
+      10
+    ],
+    "1_2042": [
+      25,
+      36,
+      32,
+      23,
+      8
+    ],
+    "2_42": [
+      24,
+      33,
+      20,
+      22,
+      29
+    ],
+    "2_1042": [
+      15,
+      27,
+      21,
+      26,
+      26
+    ],
+    "2_2042": [
+      11,
+      18,
+      24,
+      12,
+      41
+    ],
+    "3_42": [
+      15,
+      20,
+      21,
+      24,
+      22
+    ],
+    "3_1042": [
+      32,
+      27,
+      40,
+      20,
+      25
+    ],
+    "3_2042": [
+      22,
+      16,
+      23,
+      27,
+      36
+    ],
+    "4_42": [
+      10,
+      20,
+      2,
+      22,
+      19
+    ],
+    "4_1042": [
+      22,
+      13,
+      9,
+      29,
+      28
+    ],
+    "4_2042": [
+      14,
+      20,
+      14,
+      20,
+      20
+    ],
+    "5_42": [
+      28,
+      29,
+      18,
+      23,
+      25
+    ],
+    "5_1042": [
+      21,
+      26,
+      31,
+      14,
+      25
+    ],
+    "5_2042": [
+      25,
+      26,
+      21,
+      36,
+      19
+    ]
+  },
+  "selector_evidence_hash": "515462bb802556b5e3f669281a148c2632ec622a4f3015a0d5c52e14e5fafdcc",
+  "gpu_groups": {
+    "3_1042": 0,
+    "2_42": 1,
+    "5_2042": 0,
+    "1_2042": 1,
+    "5_42": 0,
+    "3_2042": 1,
+    "5_1042": 0,
+    "2_1042": 1,
+    "1_1042": 0,
+    "2_2042": 1,
+    "3_42": 0,
+    "4_1042": 1,
+    "4_2042": 0,
+    "1_42": 0,
+    "4_42": 1
+  },
+  "primary_protocol_sha256": "39ba66516607055d3f63da4cc9ee24de7c246181fbaaecf3b0030ce3829b8fb1"
+}
