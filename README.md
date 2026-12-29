@@ -4,7 +4,7 @@
 
 RetinaFuse connects retinal video encoding with adaptive prediction of experimental cerebral ischaemia. The matched RetinaFuse-B study evaluates how much recording-specific weighting contributes to the fitted model.
 
-- **Video-derived event encoding (ReGVE).** Signed changes in grayscale intensity are encoded with pixel coordinates and frame-derived times within estimated vascular support. The same events yield a two-polarity spatiotemporal volume and twelve recording-level descriptors. Polarity encodes intensity change, not blood-flow direction.
+- **Video-derived event encoding.** Signed changes in grayscale intensity are encoded with pixel coordinates and frame-derived times within estimated vascular support. The same events yield a two-polarity spatiotemporal volume and twelve recording-level descriptors. Polarity encodes intensity change, not blood-flow direction.
 - **Adaptive fusion.** A convolutional–Transformer encoder and a descriptor MLP each produce a 256-dimensional embedding. An input-dependent softmax gate weights their sum for each recording. RetinaFuse-B uses normalized descriptors and Brier-based selection of training duration.
 - **Quantitative validation.** Independently trained Frame-only, equal-weight and global-weight controls share source-disjoint folds, seeds and training durations. A separate intervention replaces the gate while holding the fitted encoders and classifier fixed.
 
