@@ -19,7 +19,7 @@ RetinaFuse connects retinal video encoding with adaptive prediction of experimen
 | RetinaFuse-B with training-mean gate | 0.9536 | 0.0841 |
 | RetinaFuse-B with equal gate | 0.9525 | 0.0863 |
 
-These estimates use the same 120 distinct video sources in five-fold evaluation. Within the fitted RetinaFuse-B network, the learned gate reduced mean squared probability error by **21.2%** versus training-mean weights and **23.2%** versus equal weights. Each reduction is `(Brier_control - Brier_learned) / Brier_control`. Both Brier differences retained statistical support in a post hoc ten-contrast sensitivity analysis using paired, class-stratified bootstrap intervals with Bonferroni adjustment. The independently retrained controls answer a separate question and show smaller differences. Intervals condition on the fitted models and study cohort.
+Within the fitted RetinaFuse-B network, the learned gate reduced mean squared probability error by **21.2%** versus training-mean weights and **23.2%** versus equal weights. Each reduction is `(Brier_control - Brier_learned) / Brier_control`. Both Brier differences retained statistical support in a post hoc ten-contrast sensitivity analysis using paired, class-stratified bootstrap intervals with Bonferroni adjustment. The independently retrained controls answer a separate question and show smaller differences. Intervals condition on the fitted models and study cohort.
 
 ### Reproduce and inspect
 
