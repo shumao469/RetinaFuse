@@ -1,5 +1,39 @@
 # RetinaFuse
 
+## Scientific contributions and evidence
+
+RetinaFuse connects retinal video encoding with adaptive prediction of experimental cerebral ischaemia. The matched RetinaFuse-B study evaluates how much recording-specific weighting contributes to the fitted model.
+
+- **Video-derived event encoding (ReGVE).** Signed changes in grayscale intensity are encoded with pixel coordinates and frame-derived times within estimated vascular support. The same events yield a two-polarity spatiotemporal volume and twelve recording-level descriptors. Polarity encodes intensity change, not blood-flow direction.
+- **Adaptive fusion.** A convolutional–Transformer encoder and a descriptor MLP each produce a 256-dimensional embedding. An input-dependent softmax gate weights their sum for each recording. RetinaFuse-B uses normalized descriptors and Brier-based selection of training duration.
+- **Quantitative validation.** Independently trained Frame-only, equal-weight and global-weight controls share source-disjoint folds, seeds and training durations. A separate intervention replaces the gate while holding the fitted encoders and classifier fixed.
+
+### Matched RetinaFuse-B results
+
+| Model or intervention | AUROC | Brier score ↓ |
+|---|---:|---:|
+| RetinaFuse-B | 0.9663 | 0.0663 |
+| Frame-only | 0.9627 | 0.0707 |
+| Independently trained equal fusion | 0.9630 | 0.0689 |
+| Independently trained global-weight fusion | 0.9489 | 0.0770 |
+| RetinaFuse-B with training-mean gate | 0.9536 | 0.0841 |
+| RetinaFuse-B with equal gate | 0.9525 | 0.0863 |
+
+These estimates use the same 120 distinct video sources in five-fold evaluation. Within the fitted RetinaFuse-B network, the learned gate reduced mean squared probability error by **21.2%** versus training-mean weights and **23.2%** versus equal weights. Each reduction is `(Brier_control - Brier_learned) / Brier_control`. Both Brier differences retained statistical support in a post hoc ten-contrast sensitivity analysis using paired, class-stratified bootstrap intervals with Bonferroni adjustment. The independently retrained controls answer a separate question and show smaller differences. Intervals condition on the fitted models and study cohort.
+
+### Reproduce and inspect
+
+1. Read the [RetinaFuse-B protocol](retinafuse_b/README.md) for the fixed folds, seeds, training durations and checkpoint requirements.
+2. From the repository root, fetch and verify the pinned vendor code with `python retinafuse_b/fetch_vendor.py`. Prepare the matching local inputs and CUDA environment as described in the B protocol.
+3. Run the documented training tasks for each model, fold and seed. After completing the B runs, replay the gate interventions and summarize the matched estimates.
+
+```bash
+python retinafuse_b/analysis/run_gate_interventions.py --output /path/to/new_output --device cuda:0
+python retinafuse_b/analysis/summarize.py --output /path/to/paired_estimates.csv
+```
+
+The gate runner checks baseline replay against saved predictions and exports source-level and paired results. Matching videos, cached tensors and checkpoint binaries are distributed separately. The [B protocol](retinafuse_b/README.md) describes the required inputs and the single-task training command. The root benchmark and its descriptor SHAP analysis retain their separate model lineage.
+
 RetinaFuse integrates a learned spatiotemporal event representation and recording-level event statistics for ischaemic stroke phenotyping from contrast-agent-free retinal fundus videos.
 
 The framework connects **retinal grayscale-variation event encoding (ReGVE)** with adaptive fusion of spatial-sequential and recording-level information. ReGVE preserves signed intensity-change events, their coordinates and frame-index times, and supplies both inputs to RetinaFuse. The source retinal-video dataset is available at https://pan.baidu.com/s/1HmsIvy2dyYwLGj8Pm0TZTQ?pwd=32n4  
